@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visueller Atlas der Lautanbahnung: 120 visuelle Karten</title>
+<meta name="description" content="120 visuelle Karten, um mit Kindern schwierige Laute Schritt für Schritt zu üben. Für die Praxis und für zu Hause. Digital als PDF.">
+<style>
+:root{--ink:#1f2a44;--petrol:#0b3b4f;--petrol-2:#0f5266;--teal:#0e7490;--sun:#ffc94d;--coral:#e0533d;--cta:#15803d;--cta-d:#106431;--soft:#eef6f8;--muted:#5b6779}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.topbar{background:var(--coral);color:#fff;text-align:center;font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:9px 12px}
+section{padding:54px 0}
+.dark{background:linear-gradient(160deg,var(--petrol),var(--petrol-2));color:#fff}
+h1,h2,h3{line-height:1.18;font-weight:800}
+h2{font-size:clamp(1.5rem,4.6vw,2.2rem);text-align:center;text-wrap:balance}
+h2 em{font-style:normal;color:var(--teal)}
+.dark h2 em{color:var(--sun)}
+.lead{max-width:660px;margin:12px auto 0;text-align:center;color:var(--muted);text-wrap:balance}
+.dark .lead{color:#cfe4ea}
+.btn{display:block;width:fit-content;max-width:100%;margin:26px auto 0;background:var(--cta);color:#fff;text-decoration:none;text-align:center;font-weight:800;padding:16px 30px;border-radius:12px;box-shadow:0 5px 0 var(--cta-d);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.shot:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+
+.grid-bg,.hero,.soft{background-color:#f3f8f9;background-image:linear-gradient(rgba(14,116,144,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(14,116,144,.07) 1px,transparent 1px);background-size:30px 30px}
+.hero{padding:30px 0 48px;text-align:center}
+.badge{display:inline-block;background:#fff;border:1px solid #d7e7ec;border-radius:999px;padding:7px 15px;font-size:.78rem;font-weight:700;color:var(--petrol-2)}
+.kicker{margin-top:20px;font-size:.82rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--coral)}
+h1{font-size:clamp(1.55rem,5.4vw,2.75rem);text-transform:uppercase;margin:8px auto 0;max-width:900px;text-wrap:balance}
+h1 span{color:var(--teal)}
+.sub{max-width:720px;margin:16px auto 0;font-size:clamp(1rem,2.4vw,1.15rem);font-weight:600;text-wrap:balance}
+.sub2{max-width:620px;margin:10px auto 0;color:var(--muted)}
+.hero-img{width:min(430px,100%);height:auto;margin:22px auto 0}
+.hero-img.foto{border-radius:18px;box-shadow:0 18px 45px rgba(11,59,79,.22)}
+.ticks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:18px;font-size:.84rem;font-weight:600;color:var(--muted);list-style:none}
+.ticks li::before{content:"✓ ";color:var(--cta);font-weight:800}
+
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 18px 16px;-webkit-overflow-scrolling:touch}
+.shot{flex:0 0 min(72%,270px);scroll-snap-align:center;border:0;padding:0;background:#fff;border-radius:12px;overflow:hidden;cursor:zoom-in;box-shadow:0 10px 26px rgba(0,0,0,.3);aspect-ratio:1240/1754}
+.shot img{width:100%;height:100%;object-fit:cover}
+.hint{text-align:center;font-size:.8rem;color:#cfe4ea}
+
+.steps{display:grid;gap:16px;margin-top:30px}
+.step{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center;background:#fff;border:1px solid #dfeaee;border-radius:16px;padding:12px;box-shadow:0 6px 18px rgba(11,59,79,.07)}
+.step button{aspect-ratio:1240/1754;border-radius:9px}
+.step button.shot{flex:none;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.step small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--coral)}
+.step h3{font-size:1.02rem;margin:3px 0 5px}
+.step p{font-size:.9rem;color:var(--muted);line-height:1.45}
+.step b.n{display:block;margin-top:6px;font-size:.78rem;color:var(--teal)}
+
+.cards{display:grid;gap:14px;margin-top:30px}
+.card{background:#fff;color:var(--ink);border-radius:16px;padding:18px;border:1px solid #dfeaee}
+.card h3{font-size:1rem;margin-bottom:6px}
+.card p{font-size:.91rem;color:var(--muted)}
+.card i{font-style:normal;font-size:1.5rem;display:block;margin-bottom:6px}
+.answer{text-align:center;font-weight:800;margin-top:26px;color:var(--sun)}
+
+.box{max-width:620px;margin:28px auto 0;background:#fff;color:var(--ink);border-radius:22px;padding:22px;box-shadow:0 16px 40px rgba(0,0,0,.28)}
+.pill{display:block;width:fit-content;margin:0 auto 14px;background:var(--sun);border-radius:999px;padding:7px 16px;font-size:.78rem;font-weight:800}
+.box img{border-radius:14px;width:min(420px,100%);margin:0 auto;aspect-ratio:1}
+.box h3{text-align:center;font-size:1.2rem;margin-top:16px}
+.list{list-style:none;margin-top:14px}
+.list li{position:relative;padding:10px 0 10px 28px;border-top:1px solid #e8eff2;font-size:.93rem}
+.list li::before{content:"✓";position:absolute;left:3px;color:var(--cta);font-weight:800}
+.list li.off{color:#9aa5b3}
+.list li.off::before{content:"–";color:#9aa5b3}
+
+.ph{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:repeating-linear-gradient(135deg,#e4eff2 0 14px,#d7e8ed 14px 28px);display:grid;place-items:center}
+.ph::after{content:attr(data-name);font:600 .74rem ui-monospace,monospace;color:#5b7c88}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.ph.ok{background:none}
+.ph.ok::after{display:none}
+.ph.ok img{object-fit:contain}
+.incl{display:inline-block;margin-top:12px;background:var(--soft);color:var(--petrol-2);border-radius:999px;padding:6px 12px;font-size:.76rem;font-weight:800}
+.card .ph{margin-bottom:14px}
+
+.plans{display:grid;gap:22px;margin:34px auto 0;max-width:860px}
+.plan{position:relative;background:#fff;color:var(--ink);border-radius:22px;padding:26px 20px;border:2px solid #dfeaee}
+.plan.best{border-color:var(--sun);box-shadow:0 16px 40px rgba(0,0,0,.28)}
+.tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--coral);color:#fff;border-radius:999px;padding:6px 16px;font-size:.74rem;font-weight:800;white-space:nowrap}
+.plan h3{text-align:center;text-transform:uppercase;letter-spacing:.06em;font-size:1.05rem}
+.plan .pimg{width:min(280px,100%);margin:16px auto 0;border-radius:14px;aspect-ratio:1;object-fit:cover}
+.price{text-align:center;font-size:3rem;font-weight:800;line-height:1;margin-top:18px}
+.once{text-align:center;font-size:.8rem;color:var(--muted);margin-top:6px}
+.plan .btn{width:100%;margin-top:18px}
+.vat{text-align:center;font-size:.78rem;color:#cfe4ea;margin-top:18px}
+
+.guar{max-width:680px;margin:0 auto;text-align:center;border:2px solid var(--sun);border-radius:22px;padding:28px 20px}
+.seal{width:104px;height:104px;margin:0 auto 16px;border-radius:50%;background:var(--sun);display:grid;place-content:center;font-weight:800;line-height:1}
+.seal b{font-size:2.4rem}
+.guar p{margin-top:10px;color:var(--muted)}
+.faq{max-width:760px;margin:28px auto 0;display:grid;gap:10px}
+details{background:#fff;border:1px solid #dfeaee;border-radius:14px;padding:0 16px}
+summary{cursor:pointer;font-weight:700;padding:15px 0}
+details p{padding:0 0 16px;color:var(--muted);font-size:.93rem}
+footer{background:#0a2633;color:#a9c0c9;padding:34px 0;font-size:.78rem;text-align:center}
+footer b{color:#fff}
+footer p{max-width:760px;margin:10px auto 0}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:16px}
+footer a{color:#cfe4ea}
+
+dialog{border:0;padding:0;background:transparent;max-width:min(94vw,720px);max-height:94vh;margin:auto}
+dialog::backdrop{background:rgba(5,18,25,.88)}
+dialog img{max-height:86vh;margin:0 auto;border-radius:10px}
+dialog button{display:block;margin:10px auto 0;background:#fff;color:var(--ink);border:0;border-radius:999px;padding:9px 22px;font-weight:700;cursor:pointer}
+
+.pop{width:min(94vw,440px);max-width:none;background:#fff;color:var(--ink);border-radius:22px;padding:26px 20px 20px;text-align:center;overflow-y:auto}
+.pop img{width:min(230px,70%);margin:12px auto 0;border-radius:14px;max-height:none}
+.pop h3{font-size:1.35rem}
+.pop .eyebrow{font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);margin-bottom:6px}
+.pop .was{margin-top:14px;color:var(--muted);font-size:.9rem}
+.pop .price{margin-top:4px}
+.pop .list{text-align:left}
+.pop .btn{width:100%;margin-top:16px}
+.pop button.no{background:none;text-decoration:underline;color:var(--muted);font-weight:600;font-size:.86rem;margin-top:12px}
+.pop a.no{display:block;margin-top:16px;padding:8px;color:var(--muted);font-size:.88rem;font-weight:600}
+#planos{scroll-margin-top:14px}
+.plan{scroll-margin-top:28px}
+.tabs{display:none}
+.plan.best.chama{animation:chama 1.1s ease-out 2}
+@keyframes chama{0%{box-shadow:0 0 0 0 rgba(255,201,77,.95)}100%{box-shadow:0 0 0 18px rgba(255,201,77,0)}}
+@media(max-width:759px){
+  .plan.best{order:-1}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+  .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:14px;border:2px solid rgba(255,255,255,.3);color:#fff;text-decoration:none;font-weight:800;font-size:.86rem;text-align:center}
+  .tabs a.on{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+  .tabs small{font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;opacity:.8}
+}
+@media(prefers-reduced-motion:reduce){.plan.best.chama{animation:none}}
+@media(min-width:900px){
+  .hero h1{font-size:2.35rem}
+  .hero-img{width:470px}
+}
+@media(min-width:760px){
+  .steps{grid-template-columns:1fr 1fr}
+  .cards.c3{grid-template-columns:repeat(3,1fr)}
+  .plans{grid-template-columns:1fr 1fr;align-items:start}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar">Digitaler Atlas · Sofortiger Zugang per E-Mail</div>
+
+<!-- 1. TOPO -->
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">🔒 100 % sichere Zahlung</span>
+    <p class="kicker">Visueller Atlas der Lautanbahnung</p>
+    <h1>120 visuelle Karten, um mit Kindern <span>schwierige Laute Schritt für Schritt</span> zu üben</h1>
+    <p class="sub">Mundbilder, Hörübungen, Bildszenen und Laut-Checks für S, SCH, K/G, R, F und CH.</p>
+    <p class="sub2">Für die Praxis und für zu Hause. Seite öffnen, ausdrucken oder am Tablet zeigen, loslegen.</p>
+    <img class="hero-img" src="/atlas/assets/mockup-hero.webp?v=3" alt="Der Visuelle Atlas der Lautanbahnung mit Beispielseiten, gedruckt, auf dem Tablet und auf dem Smartphone" fetchpriority="high" onerror="this.onerror=null;this.classList.add('foto');this.src='/atlas/assets/mockup-atlas.webp'">
+    <a class="btn" href="#planos">Ja, ich will den Atlas</a>
+    <ul class="ticks">
+      <li>PDF im Format A4</li>
+      <li>Zum Ausdrucken oder digital</li>
+      <li>Kein Abo</li>
+    </ul>
+  </div>
+</header>
+
+<!-- 2. DEMONSTRACAO -->
+<section class="dark" id="einblick">
+  <div class="wrap">
+    <h2>Schau dir die Seiten <em>von innen</em> an</h2>
+    <p class="lead">Echte Seiten aus dem Atlas. Jede beantwortet eine Frage, die in der Therapie oder beim Üben zu Hause auftaucht.</p>
+  </div>
+  <div class="rail" id="rail"></div>
+  <p class="hint">Tippe auf eine Seite, um sie groß zu sehen.</p>
+  <div class="wrap"><a class="btn" href="#planos">Ich will alle 120 Karten</a></div>
+</section>
+
+<!-- 3. MECANISMO -->
+<section class="soft">
+  <div class="wrap">
+    <h2>Vom ersten Laut-Check <em>bis zum freien Sprechen</em></h2>
+    <p class="lead">Der Atlas folgt dem Weg, den ihr auch in der Therapie geht. Fünf Seitentypen, ein roter Faden.</p>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<!-- 4. IDENTIFICACAO -->
+<section class="dark">
+  <div class="wrap">
+    <h2>Kennst du das?</h2>
+    <div class="cards c3">
+      <div class="card"><i>🔍</i><h3>Du suchst und suchst</h3><p>Du hast so viel Material heruntergeladen, aber nichts passt genau zu dem Laut, den ihr gerade übt.</p></div>
+      <div class="card"><i>👄</i><h3>Erklären ist schwer</h3><p>Du weißt, wohin die Zunge muss. Aber wie zeigst du das einem Kind von fünf Jahren?</p></div>
+      <div class="card"><i>🌙</i><h3>Vorbereiten am Abend</h3><p>Du sitzt nach einem langen Tag am Tisch und stellst das Material für morgen zusammen.</p></div>
+      <div class="card"><i>🧱</i><h3>Ihr hängt fest</h3><p>Der Laut will einfach nicht kommen und dir fehlt eine zweite Idee, wie ihr es versuchen könnt.</p></div>
+      <div class="card"><i>💬</i><h3>Im Wort ja, im Alltag nein</h3><p>Beim Nachsprechen klappt es. Sobald das Kind frei erzählt, ist der alte Laut wieder da.</p></div>
+      <div class="card"><i>🏠</i><h3>„Bitte zu Hause üben“</h3><p>Den Satz hören Eltern oft. Aber womit, wie lange und in welcher Reihenfolge?</p></div>
+    </div>
+    <p class="answer">Genau dafür ist der Atlas da.</p>
+  </div>
+</section>
+
+<!-- 5. O QUE VEM -->
+<section>
+  <div class="wrap">
+    <h2>Alles, was du <em>erhältst</em></h2>
+    <div class="box" style="box-shadow:0 14px 38px rgba(11,59,79,.18);border:1px solid #dfeaee">
+      <span class="pill">⚡ Im Komplettpaket · Sofortiger Zugang</span>
+      <img src="/atlas/assets/mockup-atlas.webp" alt="Visueller Atlas der Lautanbahnung" loading="lazy">
+      <h3>Visueller Atlas der Lautanbahnung</h3>
+      <ul class="list">
+        <li><b>60 Lautkarten</b> mit Mundbild, Anleitung und Übungen</li>
+        <li><b>20 Hörkarten</b> zum Unterscheiden ähnlicher Laute</li>
+        <li><b>18 Bildszenen</b> zum freien Sprechen</li>
+        <li><b>12 Laut-Checks</b> zum Ankreuzen</li>
+        <li><b>10 Übersichten</b> für die Wand oder die Mappe</li>
+        <li>Sortiert nach S, SCH, K/G, R, F und CH</li>
+        <li>PDF im Format A4, für Drucker, Tablet, Laptop und Smartphone</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6. BONUS -->
+<section class="soft">
+  <div class="wrap">
+    <h2>Und im Komplettpaket <em>bekommst du 6 Extras</em></h2>
+    <p class="lead">Für die Stunde, in der es hakt, und für die Tage dazwischen.</p>
+    <div class="cards c3">
+      <div class="card"><div class="ph" data-name="bonus-01.webp"><img src="/atlas/assets/bonus-01.webp" alt="Bonus 1: 20 Tricks, wenn der Laut nicht kommt" loading="lazy"></div><h3>Bonus 1: 20 Tricks, wenn der Laut nicht kommt</h3><p>Der Laut will einfach nicht? Schlag auf und probier den nächsten Trick. Mit Bild und dem Satz, den du dem Kind sagst.</p><span class="incl">Im Komplettpaket inklusive</span></div>
+      <div class="card"><div class="ph" data-name="bonus-02.webp"><img src="/atlas/assets/bonus-02.webp" alt="Bonus 2: Meine Lautgeschichten" loading="lazy"></div><h3>Bonus 2: Meine Lautgeschichten</h3><p>6 kleine Bildergeschichten, eine pro Laut. Du liest vor, und bei jedem Bild sagt das Kind das Wort.</p><span class="incl">Im Komplettpaket inklusive</span></div>
+      <div class="card"><div class="ph" data-name="bonus-03.webp"><img src="/atlas/assets/bonus-03.webp" alt="Bonus 3: Das Bildwörterbuch der Laute" loading="lazy"></div><h3>Bonus 3: Das Bildwörterbuch der Laute</h3><p>Übungswörter mit Bild, sortiert nach Laut und nach Anfang, Mitte und Ende. Nie wieder Wörter zusammensuchen.</p><span class="incl">Im Komplettpaket inklusive</span></div>
+      <div class="card"><div class="ph" data-name="bonus-04.webp"><img src="/atlas/assets/bonus-04.webp" alt="Bonus 4: Unser Laut der Woche" loading="lazy"></div><h3>Bonus 4: Unser Laut der Woche</h3><p>Elternblätter zum Mitgeben nach der Stunde: Das haben wir geübt, und das macht ihr diese Woche zu Hause.</p><span class="incl">Im Komplettpaket inklusive</span></div>
+      <div class="card"><div class="ph" data-name="bonus-05.webp"><img src="/atlas/assets/bonus-05.webp" alt="Bonus 5: Mal mit und sprich" loading="lazy"></div><h3>Bonus 5: Mal mit und sprich</h3><p>Ausmalbilder voller Dinge mit dem Ziellaut. Das Kind malt, benennt und übt, ohne dass es sich nach Üben anfühlt.</p><span class="incl">Im Komplettpaket inklusive</span></div>
+      <div class="card"><div class="ph" data-name="bonus-06.webp"><img src="/atlas/assets/bonus-06.webp" alt="Bonus 6: Ich hab geübt!" loading="lazy"></div><h3>Bonus 6: Ich hab geübt!</h3><p>Sternenwege zum Ausmalen nach jeder Übungsrunde und eine Urkunde, wenn der Laut sitzt.</p><span class="incl">Im Komplettpaket inklusive</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. OFERTA -->
+<section class="dark" id="preise">
+  <div class="wrap">
+    <div id="planos">
+      <h2>Wähle <em>deinen Atlas</em></h2>
+      <p class="lead">Einmal zahlen, behalten und so oft ausdrucken, wie du willst.</p>
+      <div class="tabs">
+        <a href="#plano-komplett" class="on"><small>Empfohlen</small>Komplett · 27 €</a>
+        <a href="#plano-basis"><small>Nur Lautkarten</small>Basis · 17 €</a>
+      </div>
+    </div>
+    <div class="plans">
+      <div class="plan" id="plano-basis">
+        <h3>Basis</h3>
+        <p class="price">17 €</p>
+        <p class="once">Einmalzahlung</p>
+        <ul class="list">
+          <li><b>60 Lautkarten</b> für S, SCH, K/G, R, F und CH</li>
+          <li>PDF zum Ausdrucken oder digital</li>
+          <li class="off">20 Hörkarten</li>
+          <li class="off">18 Bildszenen</li>
+          <li class="off">12 Laut-Checks</li>
+          <li class="off">10 Übersichten</li>
+          <li class="off">Alle 6 Bonus-Extras</li>
+        </ul>
+        <a class="btn" href="#preise" id="btn-basis">Basis wählen</a>
+      </div>
+      <div class="plan best" id="plano-komplett">
+        <span class="tag">Unsere Empfehlung</span>
+        <h3>Komplett</h3>
+        <img class="pimg" src="/atlas/assets/mockup-komplett.webp?v=4" alt="Komplett: der Atlas mit allen sechs Extras" loading="lazy" onerror="this.onerror=null;this.src='/atlas/assets/mockup-atlas.webp'">
+        <p class="price">27 €</p>
+        <p class="once">Einmalzahlung</p>
+        <ul class="list">
+          <li>Alle 120 visuellen Karten</li>
+          <li>Alle 5 Seitentypen</li>
+          <li>PDF zum Ausdrucken oder digital</li>
+          <li><b>Bonus 1: 20 Tricks, wenn der Laut nicht kommt</b></li>
+          <li><b>Bonus 2: Meine Lautgeschichten</b></li>
+          <li><b>Bonus 3: Das Bildwörterbuch der Laute</b></li>
+          <li><b>Bonus 4: Unser Laut der Woche</b></li>
+          <li><b>Bonus 5: Mal mit und sprich</b></li>
+          <li><b>Bonus 6: Ich hab geübt!</b></li>
+        </ul>
+        <a class="btn" href="#preise" data-checkout="komplett">Komplett wählen</a>
+      </div>
+    </div>
+    <p class="vat">Alle Preise inkl. MwSt. Digitales Produkt, kein Versand.</p>
+  </div>
+</section>
+
+<!-- 8. GARANTIA -->
+<section>
+  <div class="wrap">
+    <div class="guar">
+      <div class="seal"><b>14</b><span>Tage</span></div>
+      <h2>14 Tage Geld-zurück-Garantie</h2>
+      <p>Schau dir den Atlas in Ruhe an und probier ihn aus. Wenn er nichts für dich ist, schreib uns innerhalb von 14 Tagen nach dem Kauf eine E-Mail und du bekommst dein Geld zurück.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9. FAQ -->
+<section class="soft">
+  <div class="wrap">
+    <h2>Häufige Fragen</h2>
+    <div class="faq">
+      <details><summary>Bekomme ich etwas per Post?</summary><p>Nein. Der Atlas ist digital. Du bekommst PDF-Dateien, die du selbst ausdruckst oder am Bildschirm nutzt.</p></details>
+      <details><summary>Was ist der Unterschied zwischen Basis und Komplett?</summary><p>Basis enthält die 60 Lautkarten. Komplett enthält alle 120 Seiten (60 Lautkarten, 20 Hörkarten, 18 Bildszenen, 12 Laut-Checks und 10 Übersichten) und dazu die 6 Bonus-Extras.</p></details>
+      <details><summary>Wann bekomme ich den Atlas?</summary><p>Sobald deine Zahlung bestätigt ist, bekommst du eine E-Mail mit dem Zugang. Schau bitte auch im Spam-Ordner nach.</p></details>
+      <details><summary>Brauche ich einen Drucker?</summary><p>Nicht unbedingt. Viele Seiten kannst du direkt am Tablet zeigen. Die Laut-Checks sind zum Ausfüllen gedacht. Ausdrucken geht auch im Copyshop.</p></details>
+      <details><summary>Für welches Alter ist der Atlas?</summary><p>Die Seiten sind für die Arbeit mit Kindern von etwa 4 bis 8 Jahren gestaltet. Ob und wann ein Laut geübt werden sollte, klärt am besten eine logopädische Praxis.</p></details>
+      <details><summary>Ich bin keine Logopädin. Kann ich den Atlas trotzdem nutzen?</summary><p>Ja, zum Üben zu Hause. Jede Lautkarte zeigt Schritt für Schritt, was du sagen kannst. Wenn dein Kind in logopädischer Behandlung ist, sprich bitte ab, welcher Laut gerade dran ist.</p></details>
+      <details><summary>Ersetzt der Atlas eine Logopädie?</summary><p>Nein. Der Atlas ist Übungs- und Anschauungsmaterial. Er ersetzt weder eine Diagnostik noch eine logopädische Behandlung.</p></details>
+      <details><summary>Darf ich den Atlas in meiner Praxis einsetzen?</summary><p>Ja, du kannst ihn mit allen Kindern nutzen, mit denen du arbeitest, und so oft ausdrucken, wie du willst. Die Dateien selbst darfst du nicht weitergeben oder weiterverkaufen.</p></details>
+      <details><summary>Und wenn mir der Atlas nicht gefällt?</summary><p>Dann schreibst du uns innerhalb von 14 Tagen nach dem Kauf eine E-Mail und bekommst dein Geld zurück.</p></details>
+    </div>
+    <a class="btn" href="#planos">Ja, ich will den Atlas</a>
+  </div>
+</section>
+
+
+
+<dialog id="zoom"><img alt=""><button type="button">Schließen</button></dialog>
+
+<dialog id="downsell" class="pop" aria-labelledby="pop-titel">
+  <p class="eyebrow">Einen Moment noch</p>
+  <h3 id="pop-titel">Nimm das Komplettpaket für nur 5,90 € mehr</h3>
+  <img src="/atlas/assets/mockup-komplett.webp?v=4" alt="" loading="lazy" onerror="this.onerror=null;this.src='/atlas/assets/mockup-atlas.webp'">
+  <ul class="list">
+    <li><b>120 Karten statt 60</b></li>
+    <li>Dazu Hörkarten, Bildszenen, Laut-Checks und Übersichten</li>
+    <li>Alle 6 Bonus-Extras</li>
+  </ul>
+  <p class="was">Komplett statt <s>27 €</s></p>
+  <p class="price">22,90 €</p>
+  <p class="once">Einmalzahlung</p>
+  <a class="btn" href="#preise" data-checkout="downsell">Ja, Komplett für 22,90 €</a>
+  <a class="no" href="#preise" data-checkout="basis">Nein danke, ich nehme Basis für 17 €</a>
+  <button type="button" class="no">Schließen</button>
+</dialog>
+
+<script>
+// Cole aqui os dois links da Hotmart quando existirem.
+const CHECKOUT = { basis: "", komplett: "", downsell: "" };
+document.querySelectorAll("[data-checkout]").forEach(a => {
+  const url = CHECKOUT[a.dataset.checkout];
+  if (url) a.href = url;
+});
+
+const P = "/atlas/assets/";
+const seiten = [
+  ["karte-27-sch", "Lautkarte: SCH klingt wie S"],
+  ["szene-sch-bauernhof", "Bildszene: SCH auf dem Bauernhof"],
+  ["hoeren-t-k", "Hörkarte: T oder K"],
+  ["karte-43-k", "Lautkarte: K klingt wie T"],
+  ["check-sch", "Laut-Check SCH"],
+  ["karte-05-s", "Lautkarte: Lispeln beim S"],
+  ["poster-lautbildung", "Übersicht: Wo wird der Laut gemacht?"],
+  ["karte-64-r", "Lautkarte: R klingt wie L"],
+  ["karte-107-ch", "Lautkarte: CH klingt wie SCH"],
+  ["karte-52-g", "Lautkarte: G klingt wie D"]
+];
+const shot = (f, t) => `<button class="shot" type="button" data-full="${P}${f}.webp" aria-label="${t} vergrößern"><img src="${P}${f}.webp" alt="${t}" loading="lazy"></button>`;
+document.getElementById("rail").innerHTML = seiten.map(s => shot(...s)).join("");
+
+const schritte = [
+  ["check-sch", "Laut-Check", "Finde heraus, wo ihr anfangt", "Neun Bilder, ankreuzen, fertig. Die Auswertung sagt dir, womit ihr startet.", "12 Seiten"],
+  ["hoeren-t-k", "Hörkarte", "Erst hören, dann sprechen", "Zwei Wörter, die fast gleich klingen. Du sagst eines, das Kind zeigt auf das Bild.", "20 Seiten"],
+  ["karte-43-k", "Lautkarte", "Hol den Laut hervor", "So nicht und so geht’s im Mundbild, dazu vier Schritte, Übungen und eine zweite Idee, wenn es hakt.", "60 Seiten"],
+  ["szene-sch-bauernhof", "Bildszene", "Bring den Laut ins Sprechen", "Eine große Szene voller Wörter mit dem Ziellaut. Suchen, benennen, erzählen.", "18 Seiten"],
+  ["poster-lautbildung", "Übersicht", "Alles auf einen Blick", "Zum Aufhängen oder für die Mappe, wenn du schnell etwas zeigen oder nachsehen willst.", "10 Seiten"]
+];
+document.getElementById("steps").innerHTML = schritte.map(([f, typ, h, p, n], i) =>
+  `<div class="step">${shot(f, typ)}<div><small>${i + 1}. ${typ}</small><h3>${h}</h3><p>${p}</p><b class="n">${n}</b></div></div>`).join("");
+
+document.querySelectorAll('a[href="#planos"]').forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  const desk = matchMedia("(min-width:760px)").matches;
+  document.querySelector(desk ? ".plans" : "#planos").scrollIntoView();
+  if (desk) scrollBy({top: -30});
+  const best = document.getElementById("plano-komplett");
+  best.classList.remove("chama"); void best.offsetWidth; best.classList.add("chama");
+}));
+const pop = document.getElementById("downsell");
+document.getElementById("btn-basis").addEventListener("click", e => { e.preventDefault(); pop.showModal(); });
+pop.addEventListener("click", e => { if (e.target === pop || e.target.closest("button")) pop.close(); });
+const dlg = document.getElementById("zoom"), big = dlg.querySelector("img");
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-full]");
+  if (b) { big.src = b.dataset.full; big.alt = b.querySelector("img").alt; dlg.showModal(); }
+  else if (e.target === dlg || e.target.closest("#zoom button")) dlg.close();
+});
+document.querySelectorAll(".ph img").forEach(img => {
+  const miss = () => img.remove();
+  if (img.complete && !img.naturalWidth && img.loading !== "lazy") miss();
+  img.addEventListener("error", miss);
+  const ok = () => img.parentElement.classList.add("ok");
+  if (img.complete && img.naturalWidth) ok();
+  img.addEventListener("load", ok);
+});
+</script>
+</body>
+</html>

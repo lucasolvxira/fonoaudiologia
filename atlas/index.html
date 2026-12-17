@@ -143,7 +143,21 @@ dialog button{display:block;margin:10px auto 0;background:#fff;color:var(--ink);
 .pop .list{text-align:left}
 .pop .btn{width:100%;margin-top:16px}
 .pop button.no{background:none;text-decoration:underline;color:var(--muted);font-weight:600;font-size:.86rem;margin-top:12px}
-.pop a.no{display:block;margin-top:16px;padding:8px;color:var(--muted);font-size:.88rem;font-weight:600}
+.pop a.no{display:block;margin-top:12px;padding:12px 10px;color:var(--ink);font-size:.9rem;font-weight:700;border:2px solid #c9d6da;border-radius:12px;text-decoration:none}
+@media(max-width:600px),(max-height:760px){
+  .pop{padding:16px 16px 12px;border-radius:18px;max-height:96dvh}
+  .pop .eyebrow{font-size:.68rem;margin-bottom:4px}
+  .pop h3{font-size:1.08rem;line-height:1.25}
+  .pop img{width:96px;margin:8px auto 0}
+  .pop .list{margin:8px 0 0;padding-left:18px;font-size:.84rem;line-height:1.35}
+  .pop .list li{margin:2px 0}
+  .pop .was{margin-top:8px;font-size:.82rem}
+  .pop .price{margin-top:0;font-size:1.6rem}
+  .pop .once{font-size:.74rem;margin-top:2px}
+  .pop .btn{margin-top:10px;padding:14px 16px;font-size:.98rem}
+  .pop a.no{margin-top:10px;padding:10px 8px;font-size:.84rem}
+  .pop button.no{margin-top:6px;font-size:.78rem}
+}
 #planos{scroll-margin-top:14px}
 .plan{scroll-margin-top:28px}
 .tabs{display:none}
@@ -423,7 +437,7 @@ const AKTION = { ende: "" };
   <p class="price">22,90&nbsp;€</p>
   <p class="once">Einmalige Zahlung · Kein Abonnement</p>
   <a class="btn" href="#preise" data-checkout="downsell">Ja, Komplett-Paket für 22,90&nbsp;€</a>
-  <a class="no" href="#preise" data-checkout="basis">Nein danke, ich nehme das Basis-Paket für 17,00&nbsp;€</a>
+  <a class="no" href="#preise" data-checkout="basis">Nein danke, nur das Basis-Paket (60 Karten) für 17,00&nbsp;€</a>
   <button type="button" class="no">Schließen</button>
 </dialog>
 

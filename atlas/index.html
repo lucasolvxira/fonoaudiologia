@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<script src="https://dados.dashteste.site/t.js" async></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Visueller Atlas der Lautanbahnung: 120 visuelle Karten</title>
 <meta name="description" content="120 visuelle Karten, um mit Kindern schwierige Laute Schritt für Schritt zu üben. Für die Praxis und für zu Hause. Digital als PDF.">
@@ -428,7 +429,11 @@ const AKTION = { ende: "" };
 
 <script>
 // Cole aqui os links da Hotmart quando existirem (basis = 17,00 €, komplett = 27,00 €, downsell = 22,90 €).
-const CHECKOUT = { basis: "", komplett: "", downsell: "" };
+const CHECKOUT = {
+  basis: "https://pay.hotmart.com/J109025859G?off=bxy7jjub&checkoutMode=10",
+  komplett: "https://pay.hotmart.com/J109025859G?off=n9iu8j40&checkoutMode=10",
+  downsell: "https://pay.hotmart.com/J109025859G?off=uoz3gxjq&checkoutMode=10"
+};
 document.querySelectorAll("[data-checkout]").forEach(a => {
   const url = CHECKOUT[a.dataset.checkout];
   if (url) a.href = url;

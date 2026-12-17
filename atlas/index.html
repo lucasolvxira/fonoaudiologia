@@ -506,8 +506,8 @@ document.getElementById("steps").innerHTML = schritte.map(([f, typ, h, p, n], i)
 document.querySelectorAll('a[href="#planos"]').forEach(a => a.addEventListener("click", e => {
   e.preventDefault();
   const desk = matchMedia("(min-width:760px)").matches;
-  document.querySelector(desk ? ".plans" : "#planos").scrollIntoView();
-  if (desk) scrollBy({top: -30});
+  const alvo = document.querySelector(desk ? ".plans" : "#planos");
+  window.scrollTo({top: alvo.getBoundingClientRect().top + window.scrollY - (desk ? 30 : 0), behavior: "smooth"});
   const best = document.getElementById("plano-komplett");
   best.classList.remove("chama"); void best.offsetWidth; best.classList.add("chama");
 }));
